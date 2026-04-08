@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariam's Birthday</title>
+    <style>
+        /* إعدادات الصفحة الأساسية - ألوان وخلفية الفيديو الأول */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fdf5f6; /* لون خلفية هادي زي الفيديو */
+            background-image: linear-gradient(#e5e5e5 1px, transparent 1px), linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
+            background-size: 20px 20px; /* شبكة المربعات */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* حاوية الكارت الأساسية */
+        .birthday-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* ضل خفيف */
+            border: 3px dashed #ffb6c1; /* إطار متقطع لايق مع الديزاين */
+            width: 90vw;
+            height: 90vh;
+            display: flex;
+            padding: 50px;
+            box-sizing: border-box;
+            position: relative;
+            direction: ltr; /* النص بالإنجليزية من الشمال لليمين */
+            overflow: hidden;
+        }
+
+        /* القسم الأيسر: النصوص */
+        .text-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 20px;
+            z-index: 2;
+        }
+
+            .text-section h1 {
+                color: #333; /* رمادي غامق زي الفيديو */
+                text-shadow: 2px 2px 0px #ffb6c1; /* ظل بينك */
+                font-weight: 900;
+                font-style: italic;
+                font-size: 5vw;
+                margin: 0 0 15px 0;
+                line-height: 1.1;
+            }
+
+        .sub-text {
+            color: #555;
+            font-size: 2.5vw;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+
+        .date-text {
+            color: #ff6b81; /* لون بينك للتاريخ */
+            font-size: 1.8vw;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin: 0 0 40px 0;
+        }
+
+        /* زر الضغط */
+        .click-btn {
+            background-color: #ff758c; /* زرار بينك زي الفيديو */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            width: fit-content;
+            font-size: 1.2vw;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+            .click-btn:hover {
+                transform: scale(1.05);
+                background-color: #ff5e78;
+            }
+
+        /* القسم الأيمن: صورة واحدة فقط */
+        .graphic-section {
+            flex: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* توسيط الصورة في النص بالظبط */
+            z-index: 1;
+        }
+
+        /* إعدادات الصورة المجمعة عشان تملا مكانها صح */
+        .main-single-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* عشان الصورة متتمطش وتحافظ على جودتها */
+            animation: float 3s ease-in-out infinite; /* حركة طلوع ونزول خفيفة للصورة */
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* =========================================
+           أكواد الفريم (الرسالة اللي بتظهر في النص)
+           ========================================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(255, 182, 193, 0.8); /* خلفية بينك شفافة */
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            direction: ltr; /* تم التعديل لتناسب الفرانكو */
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            min-width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border: 2px solid #ff758c;
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+            .modal-content h2 {
+                color: #ff6b81;
+                margin-bottom: 20px;
+            }
+
+            .modal-content p {
+                font-size: 1.2rem;
+                color: #555;
+                line-height: 1.6;
+                margin-bottom: 10px;
+            }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px; /* تم نقلها لليمين لتناسب الـ ltr */
+            font-size: 30px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+            .close-btn:hover {
+                color: #ff4757;
+            }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="birthday-card">
+        <div class="text-section">
+            <h1>Mariam’s<br>Birthday</h1>
+            <p class="sub-text">Save the date</p>
+            <p class="date-text">8/4/2007</p>
+            <button class="click-btn" id="openModalBtn">Click Here 💌</button>
+        </div>
+
+        <div class="graphic-section">
+            <img src="Untitled-2.jpg" alt="Birthday Design" class="main-single-img">
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="myModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModalBtn">&times;</span>
+
+            <h2>🎉 Surprise 🎉</h2>
+            <p>
+                Ya Mariam 😁<br>
+                3arf eny mt25r shwya , bas 7a2ek 3alaya 🙃😅
+            </p>
+            <p>
+                Mariam ,sadekt elkotcheena wel uno, w 7asla 3ala elmrkz elawel fe elpaddle 🙂😊, elly kol reactiontha betban 3ala wshha swa2 far7ana aw medaya2a 🤭🙃, w 7reft swa2a fe el3arabyat, m2t3a elsamaka w deelha ☺️😁
+            </p>
+            <p>
+                Kol sana w enty tayba ya Mariam, w 3o2bal million sana w enty m3 as7abek w ahlek, w te7a2e2i kol elly nefsik feh ya Bashmhandesa ✨🤍
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById('openModalBtn');
+        const modal = document.getElementById('myModal');
+        const closeBtn = document.getElementById('closeModalBtn');
+
+        openBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+
